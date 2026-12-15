@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pai Gow Tiles — Practice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Compiled Tailwind CSS (v3.4.17) */
+    *,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-30{z-index:30}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.col-span-5{grid-column:span 5/span 5}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-auto{height:auto}.h-full{height:100%}.min-h-\[60vh\]{min-height:60vh}.min-h-screen{min-height:100vh}.w-14{width:3.5rem}.w-24{width:6rem}.w-44{width:11rem}.w-9{width:2.25rem}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.max-w-\[1400px\]{max-width:1400px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.scale-\[1\.03\]{--tw-scale-x:1.03;--tw-scale-y:1.03}.scale-\[1\.03\],.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1\.5{gap:.375rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-3{row-gap:.75rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-emerald-900\/80>:not([hidden])~:not([hidden]){border-color:rgba(6,78,59,.8)}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-amber-500\/70{border-color:rgba(245,158,11,.7)}.border-brass-500\/40{border-color:rgba(212,175,55,.4)}.border-emerald-500\/80{border-color:rgba(16,185,129,.8)}.border-emerald-700\/50{border-color:rgba(4,120,87,.5)}.border-emerald-700\/70{border-color:rgba(4,120,87,.7)}.border-emerald-800\/70{border-color:rgba(6,95,70,.7)}.border-emerald-800\/90{border-color:rgba(6,95,70,.9)}.border-rose-500\/80{border-color:rgba(244,63,94,.8)}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-amber-950\/40{background-color:rgba(69,26,3,.4)}.bg-brass-500{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.bg-emerald-950\/70{background-color:rgba(2,44,34,.7)}.bg-felt-800{--tw-bg-opacity:1;background-color:rgb(16 51 40/var(--tw-bg-opacity,1))}.bg-felt-800\/95{background-color:rgba(16,51,40,.95)}.bg-felt-900{--tw-bg-opacity:1;background-color:rgb(11 36 28/var(--tw-bg-opacity,1))}.bg-felt-900\/90{background-color:rgba(11,36,28,.9)}.bg-felt-950\/20{background-color:rgba(7,23,18,.2)}.bg-felt-950\/85{background-color:rgba(7,23,18,.85)}.bg-felt-950\/95{background-color:rgba(7,23,18,.95)}.bg-rose-950\/70{background-color:rgba(76,5,25,.7)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-brass-500{--tw-gradient-from:#d4af37 var(--tw-gradient-from-position);--tw-gradient-to:rgba(212,175,55,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-brass-400{--tw-gradient-to:#f5d061 var(--tw-gradient-to-position)}.p-3{padding:.75rem}.p-4{padding:1rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.font-mono{font-family:JetBrains Mono,monospace}.font-sans{font-family:Inter,system-ui,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-brass-400{--tw-text-opacity:1;color:rgb(245 208 97/var(--tw-text-opacity,1))}.text-emerald-100\/85{color:rgba(209,250,229,.85)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-200\/85{color:rgba(167,243,208,.85)}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-300\/60{color:rgba(110,231,183,.6)}.text-emerald-300\/75{color:rgba(110,231,183,.75)}.text-felt-950{--tw-text-opacity:1;color:rgb(7 23 18/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-brass-500 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.selection\:bg-brass-500 ::selection{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.selection\:text-felt-950 ::-moz-selection{--tw-text-opacity:1;color:rgb(7 23 18/var(--tw-text-opacity,1))}.selection\:text-felt-950 ::selection{--tw-text-opacity:1;color:rgb(7 23 18/var(--tw-text-opacity,1))}.selection\:bg-brass-500::-moz-selection{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.selection\:bg-brass-500::selection{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.selection\:text-felt-950::-moz-selection{--tw-text-opacity:1;color:rgb(7 23 18/var(--tw-text-opacity,1))}.selection\:text-felt-950::selection{--tw-text-opacity:1;color:rgb(7 23 18/var(--tw-text-opacity,1))}.hover\:border-brass-400:hover{--tw-border-opacity:1;border-color:rgb(245 208 97/var(--tw-border-opacity,1))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.hover\:border-emerald-700\/60:hover{border-color:rgba(4,120,87,.6)}.hover\:bg-felt-700:hover{--tw-bg-opacity:1;background-color:rgb(23 71 56/var(--tw-bg-opacity,1))}.hover\:bg-felt-800:hover{--tw-bg-opacity:1;background-color:rgb(16 51 40/var(--tw-bg-opacity,1))}.hover\:bg-felt-800\/80:hover{background-color:rgba(16,51,40,.8)}.hover\:from-brass-400:hover{--tw-gradient-from:#f5d061 var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,208,97,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:col-span-5{grid-column:span 5/span 5}.sm\:w-11{width:2.75rem}.sm\:w-16{width:4rem}.sm\:w-32{width:8rem}.sm\:w-60{width:15rem}.sm\:gap-8{gap:2rem}.sm\:gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.sm\:gap-y-4{row-gap:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:w-12{width:3rem}.md\:w-36{width:9rem}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.lg\:divide-y-0>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(0px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(0px*var(--tw-divide-y-reverse))}}@media (min-width:1280px){.xl\:col-span-4{grid-column:span 4/span 4}.xl\:col-span-8{grid-column:span 8/span 8}}
+
+    /* 2 Tile Drill: flip between face-up / face-down, and wrong-answer shake */
+    .tile-flip { aspect-ratio: 100 / 220; perspective: 900px; }
+    .tile-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateY(180deg);
+      transition: transform 0.3s ease; /* animates when going face down */
+    }
+    /* Showing the tiles is instant: no transition when the destination is face up */
+    .tile-flip.is-up .tile-inner { transform: rotateY(0deg); transition: none; }
+    .tile-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    }
+    .tile-face svg { display: block; width: 100%; height: 100%; }
+    .tile-back { transform: rotateY(180deg); }
+    /* Flash-time slider: fixed 16px thumb so the stop labels can line up exactly */
+    #flash-time-slider {
+      -webkit-appearance: none; appearance: none;
+      height: 16px; background: transparent; margin: 0;
+    }
+    #flash-time-slider::-webkit-slider-runnable-track {
+      height: 6px; border-radius: 9999px; background: #1c4e3e;
+    }
+    #flash-time-slider::-moz-range-track {
+      height: 6px; border-radius: 9999px; background: #1c4e3e;
+    }
+    #flash-time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 16px; height: 16px; margin-top: -5px;
+      border-radius: 9999px; background: #d4af37; border: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    #flash-time-slider::-moz-range-thumb {
+      width: 16px; height: 16px; box-sizing: border-box;
+      border-radius: 9999px; background: #d4af37; border: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    @keyframes tile-shake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-12px); }
+      30% { transform: translateX(10px); }
+      45% { transform: translateX(-8px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+    }
+    .tile-shake { animation: tile-shake 0.45s ease-in-out; }
+
+    /* Custom subtle felt texture & custom scrollbar */
+    body {
+      background-color: #071712;
+      background-image:
+        radial-gradient(circle at 25% 15%, rgba(23, 71, 56, 0.45) 0%, transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(16, 51, 40, 0.5) 0%, transparent 60%);
+    }
+
+    .tile-card-shadow {
+      box-shadow:
+        0 10px 22px -4px rgba(0, 0, 0, 0.55),
+        0 2px 6px -1px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Custom scrollbar for clean dark casino feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #071712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1c4e3e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #276853;
+    }
+  </style>
+</head>
+<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brass-500 selection:text-felt-950">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-felt-950/95 backdrop-blur-md border-b border-emerald-800/70 shadow-lg">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center shrink-0">
+        <span class="font-bold tracking-tight text-sm sm:text-base text-white">
+          Tiles Practice
+        </span>
+      </div>
+
+      <!-- Extensible Drill Navigation Links -->
+      <nav id="top-nav-links" class="flex items-center gap-1.5 overflow-x-auto py-1" aria-label="Drill Navigation">
+        <!-- Populated dynamically via JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE (Left Active View / Right Vertically Stacked Grids)    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-[1400px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-emerald-900/80">
+
+    <!-- LEFT PANEL: Dynamic View Container (Home 4x4 Grid OR Active Drill) -->
+    <section id="left-panel" class="lg:col-span-7 xl:col-span-8 p-4 sm:p-6 overflow-y-auto">
+      <!-- Content injected dynamically by AppController -->
+    </section>
+
+    <!-- RIGHT PANEL: Vertically Stacked Dual 13-Button Input Grids (0-9, Gong, Wong, Pair) -->
+    <aside id="right-panel" class="lg:col-span-5 xl:col-span-4 p-4 sm:p-5 bg-felt-950/85 backdrop-blur-sm flex flex-col gap-4">
+      <!-- Compact Panel Header & Actions -->
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 id="keypad-title" class="text-sm sm:text-base font-bold text-white tracking-tight">Hand Value Input</h2>
+          <p id="keypad-subtitle" class="text-xs text-emerald-300/75 mt-0.5">
+            Select values in both grids to test or submit.
+          </p>
+        </div>
+
+        <div id="panel-actions" class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-clear-grids"
+            type="button"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-felt-800 hover:bg-felt-700 text-emerald-200 border border-emerald-700/70 transition cursor-pointer"
+          >
+            Reset
+          </button>
+          <button
+            id="btn-submit-selection"
+            type="button"
+            class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-brass-500 to-brass-400 hover:from-brass-400 hover:to-brass-300 text-felt-950 font-bold text-xs shadow-md transition transform active:scale-95 cursor-pointer"
+          >
+            Evaluate
+          </button>
+        </div>
+      </div>
+
+      <!-- Vertically Stacked Dual Button Grids -->
+      <div class="flex flex-col gap-3.5">
+        <!-- GRID 1 (TOP) -->
+        <div class="bg-felt-900/90 border border-emerald-800/70 rounded-2xl p-3 shadow-inner">
+          <div class="flex items-center justify-between mb-2">
+            <span id="grid-1-label" class="text-xs font-bold uppercase tracking-wider text-brass-400">
+              High Hand
+            </span>
+            <span id="grid-1-badge" class="font-mono text-xs px-2 py-0.5 rounded-md bg-felt-800 text-emerald-300 border border-emerald-700/50">
+              None
+            </span>
+          </div>
+          <div id="grid-1-buttons" class="grid grid-cols-5 gap-1.5">
+            <!-- 13 Buttons (0-9, Gong, Wong, Pair) generated via JS -->
+          </div>
+        </div>
+
+        <!-- GRID 2 (BOTTOM) -->
+        <div id="grid-2-card" class="bg-felt-900/90 border border-emerald-800/70 rounded-2xl p-3 shadow-inner">
+          <div class="flex items-center justify-between mb-2">
+            <span id="grid-2-label" class="text-xs font-bold uppercase tracking-wider text-brass-400">
+              Low Hand
+            </span>
+            <span id="grid-2-badge" class="font-mono text-xs px-2 py-0.5 rounded-md bg-felt-800 text-emerald-300 border border-emerald-700/50">
+              None
+            </span>
+          </div>
+          <div id="grid-2-buttons" class="grid grid-cols-5 gap-1.5">
+            <!-- 13 Buttons (0-9, Gong, Wong, Pair) generated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Live Feedback Strip -->
+      <div id="right-panel-feedback" class="rounded-xl bg-felt-900/90 border border-emerald-800/70 px-3.5 py-2.5 transition-all">
+        <p id="right-feedback-text" class="text-xs sm:text-sm text-slate-200 leading-snug">
+          Choose a value on <strong>Grid 1</strong> and <strong>Grid 2</strong>.
+        </p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODULAR APPLICATION JAVASCRIPT                                        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. CENTRAL TILE DEFINITIONS (16 RANKED PAIRS / 32-TILE STANDARD DECK)
+     * ============================================================================
+     * Ordered strictly in the 4x4 Home Grid sequence:
+     *   Row 1: Gee Joon (Jokers), Teen (12s), Day (2s), Yan (Red 8s)
+     *   Row 2: Gor (4s), Mooy (10s), Chong (6s), Bon (4s)
+     *   Row 3: Foo (11s), Ping (10s), Tit (7s), Look (6s)
+     *   Row 4: Chop Gow (9s), Chop Bot (8s), Chop Chut (7s), Chop Ng (5s)
+     */
+    const TILES = [
+      // --- ROW 1: Jokers (3 & 6), 12s, 2s, Red 8s ---
+      {
+        id: 'gee_joon_3',
+        pairRank: 0,
+        pairGroup: 'gee_joon',
+        category: 'Supreme',
+        name: 'Gee Joon (3)',
+        homeLabel: 'Jokers (3 / 6)',
+        points: 3,
+        wildPoints: [3, 6],
+        copies: 1,
+        showHomeCard: true,
+        pips: [
+          // Top: 2 white pips (1-2 domino)
+          { x: 32, y: 32, c: 'dark', r: 11 }, { x: 68, y: 32, c: 'dark', r: 11 },
+          // Bottom: 1 red pip
+          { x: 50, y: 188, c: 'red', r: 12 },
+        ]
+      },
+      {
+        id: 'gee_joon_6',
+        pairRank: 0,
+        pairGroup: 'gee_joon',
+        category: 'Supreme',
+        name: 'Gee Joon (6)',
+        homeLabel: 'Gee Joon (6)',
+        points: 6,
+        wildPoints: [3, 6],
+        copies: 1,
+        showHomeCard: false,
+        pips: [
+          // Top: 4 red pips (2-4 domino)
+          { x: 32, y: 30, c: 'red', r: 11 }, { x: 68, y: 30, c: 'red', r: 11 },
+          { x: 32, y: 86, c: 'red', r: 11 }, { x: 68, y: 86, c: 'red', r: 11 },
+          // Bottom: 2 white pips
+          { x: 32, y: 188, c: 'dark', r: 11 }, { x: 68, y: 188, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'teen',
+        pairRank: 1,
+        category: 'Civil',
+        name: 'Teen (12)',
+        homeLabel: 'Teen (12)',
+        points: 12,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 32, y: 30, c: 'red', r: 11 }, { x: 68, y: 30, c: 'dark', r: 11 },
+          { x: 32, y: 60, c: 'red', r: 11 }, { x: 68, y: 60, c: 'dark', r: 11 },
+          { x: 32, y: 90, c: 'red', r: 11 }, { x: 68, y: 90, c: 'dark', r: 11 },
+          { x: 32, y: 130, c: 'dark', r: 11 }, { x: 68, y: 130, c: 'red', r: 11 },
+          { x: 32, y: 160, c: 'dark', r: 11 }, { x: 68, y: 160, c: 'red', r: 11 },
+          { x: 32, y: 190, c: 'dark', r: 11 }, { x: 68, y: 190, c: 'red', r: 11 },
+        ]
+      },
+      {
+        id: 'day',
+        pairRank: 2,
+        category: 'Civil',
+        name: 'Day (2)',
+        homeLabel: 'Day (2)',
+        points: 2,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 50, y: 32, c: 'red', r: 12 },
+          { x: 50, y: 188, c: 'red', r: 12 },
+        ]
+      },
+      {
+        id: 'yun',
+        pairRank: 3,
+        category: 'Civil',
+        name: 'Yun (8)',
+        homeLabel: 'Yun (8)',
+        points: 8,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 32, y: 30, c: 'red', r: 11 }, { x: 68, y: 30, c: 'red', r: 11 },
+          { x: 32, y: 80, c: 'red', r: 11 }, { x: 68, y: 80, c: 'red', r: 11 },
+          { x: 32, y: 136, c: 'red', r: 11 }, { x: 68, y: 136, c: 'red', r: 11 },
+          { x: 32, y: 190, c: 'red', r: 11 }, { x: 68, y: 190, c: 'red', r: 11 },
+        ]
+      },
+      // --- ROW 2: Gor (4s), Mooy (10s), Chong (6s), Bon (4s) ---
+      {
+        id: 'gor',
+        pairRank: 4,
+        category: 'Civil',
+        name: 'Gor (4)',
+        homeLabel: 'Gor (4)',
+        points: 4,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 50, y: 32, c: 'red', r: 12 },
+          { x: 72, y: 130, c: 'dark', r: 11 },
+          { x: 50, y: 160, c: 'dark', r: 11 },
+          { x: 28, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'mooy',
+        pairRank: 5,
+        category: 'Civil',
+        name: 'Mooy (10)',
+        homeLabel: 'Mooy (10)',
+        points: 10,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 30, y: 30, c: 'dark', r: 11 }, { x: 70, y: 30, c: 'dark', r: 11 },
+          { x: 50, y: 60, c: 'dark', r: 11 },
+          { x: 30, y: 90, c: 'dark', r: 11 }, { x: 70, y: 90, c: 'dark', r: 11 },
+          { x: 30, y: 130, c: 'dark', r: 11 }, { x: 70, y: 130, c: 'dark', r: 11 },
+          { x: 50, y: 160, c: 'dark', r: 11 },
+          { x: 30, y: 190, c: 'dark', r: 11 }, { x: 70, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'chong',
+        pairRank: 6,
+        category: 'Civil',
+        name: 'Chong (6)',
+        homeLabel: 'Chong (6)',
+        points: 6,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          // 6 pips total: 2 top vertical, 2 side wings in middle, 2 bottom vertical (no center pip)
+          { x: 50, y: 32, c: 'dark', r: 11 },
+          { x: 50, y: 72, c: 'dark', r: 11 },
+          { x: 28, y: 112, c: 'dark', r: 11 }, { x: 72, y: 112, c: 'dark', r: 11 },
+          { x: 50, y: 152, c: 'dark', r: 11 },
+          { x: 50, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'bon',
+        pairRank: 7,
+        category: 'Civil',
+        name: 'Bon (4)',
+        homeLabel: 'Bon (4)',
+        points: 4,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 32, y: 32, c: 'dark', r: 11 }, { x: 68, y: 32, c: 'dark', r: 11 },
+          { x: 32, y: 188, c: 'dark', r: 11 }, { x: 68, y: 188, c: 'dark', r: 11 },
+        ]
+      },
+      // --- ROW 3: Foo (11s), Ping (10s), Tit (7s), Look (6s) ---
+      {
+        id: 'foo',
+        pairRank: 8,
+        category: 'Civil',
+        name: 'Foo (11)',
+        homeLabel: 'Foo (11)',
+        points: 11,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 30, y: 30, c: 'dark', r: 11 }, { x: 70, y: 30, c: 'dark', r: 11 },
+          { x: 50, y: 60, c: 'dark', r: 11 },
+          { x: 30, y: 90, c: 'dark', r: 11 }, { x: 70, y: 90, c: 'dark', r: 11 },
+          { x: 32, y: 130, c: 'dark', r: 11 }, { x: 68, y: 130, c: 'dark', r: 11 },
+          { x: 32, y: 160, c: 'dark', r: 11 }, { x: 68, y: 160, c: 'dark', r: 11 },
+          { x: 32, y: 190, c: 'dark', r: 11 }, { x: 68, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'ping',
+        pairRank: 9,
+        category: 'Civil',
+        name: 'Ping (10)',
+        homeLabel: 'Ping (10)',
+        points: 10,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 32, y: 30, c: 'red', r: 11 }, { x: 68, y: 30, c: 'red', r: 11 },
+          { x: 32, y: 86, c: 'red', r: 11 }, { x: 68, y: 86, c: 'red', r: 11 },
+          { x: 32, y: 130, c: 'dark', r: 11 }, { x: 68, y: 130, c: 'dark', r: 11 },
+          { x: 32, y: 160, c: 'dark', r: 11 }, { x: 68, y: 160, c: 'dark', r: 11 },
+          { x: 32, y: 190, c: 'dark', r: 11 }, { x: 68, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'tit',
+        pairRank: 10,
+        category: 'Civil',
+        name: 'Tit (7)',
+        homeLabel: 'Tit (7)',
+        points: 7,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 50, y: 32, c: 'red', r: 12 },
+          { x: 32, y: 130, c: 'dark', r: 11 }, { x: 68, y: 130, c: 'dark', r: 11 },
+          { x: 32, y: 160, c: 'dark', r: 11 }, { x: 68, y: 160, c: 'dark', r: 11 },
+          { x: 32, y: 190, c: 'dark', r: 11 }, { x: 68, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'look',
+        pairRank: 11,
+        category: 'Civil',
+        name: 'Look (6)',
+        homeLabel: 'Look (6)',
+        points: 6,
+        copies: 2,
+        showHomeCard: true,
+        pips: [
+          { x: 50, y: 32, c: 'red', r: 12 },
+          { x: 30, y: 130, c: 'dark', r: 11 }, { x: 70, y: 130, c: 'dark', r: 11 },
+          { x: 50, y: 160, c: 'dark', r: 11 },
+          { x: 30, y: 190, c: 'dark', r: 11 }, { x: 70, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      // --- ROW 4: Chop Gow (9s), Chop Bot (8s), Chop Chut (7s), Chop Ng (5s) ---
+      // Each military pair has two distinct counterparts (e.g., 5+4 and 6+3 for 9s)
+      {
+        id: 'chop_gow_5_4',
+        pairRank: 12,
+        pairGroup: 'chop_gow',
+        category: 'Military',
+        name: 'Chop Gow (9)',
+        homeLabel: 'Chop Gow (9)',
+        points: 9,
+        copies: 1,
+        showHomeCard: true,
+        pips: [
+          // Top: 5 white pips (quincunx)
+          { x: 30, y: 30, c: 'dark', r: 11 }, { x: 70, y: 30, c: 'dark', r: 11 },
+          { x: 50, y: 60, c: 'dark', r: 11 },
+          { x: 30, y: 90, c: 'dark', r: 11 }, { x: 70, y: 90, c: 'dark', r: 11 },
+          // Bottom: 4 red pips
+          { x: 32, y: 134, c: 'red', r: 11 }, { x: 68, y: 134, c: 'red', r: 11 },
+          { x: 32, y: 190, c: 'red', r: 11 }, { x: 68, y: 190, c: 'red', r: 11 },
+        ]
+      },
+      {
+        id: 'chop_gow_6_3',
+        pairRank: 12,
+        pairGroup: 'chop_gow',
+        category: 'Military',
+        name: 'Chop Gow (9)',
+        homeLabel: 'Chop Gow (9)',
+        points: 9,
+        copies: 1,
+        showHomeCard: false,
+        pips: [
+          // Top: 3 diagonal white pips
+          { x: 72, y: 30, c: 'dark', r: 11 },
+          { x: 50, y: 60, c: 'dark', r: 11 },
+          { x: 28, y: 90, c: 'dark', r: 11 },
+          // Bottom: 6 white pips (2x3)
+          { x: 32, y: 130, c: 'dark', r: 11 }, { x: 68, y: 130, c: 'dark', r: 11 },
+          { x: 32, y: 160, c: 'dark', r: 11 }, { x: 68, y: 160, c: 'dark', r: 11 },
+          { x: 32, y: 190, c: 'dark', r: 11 }, { x: 68, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'chop_bot_6_2',
+        pairRank: 13,
+        pairGroup: 'chop_bot',
+        category: 'Military',
+        name: 'Chop Bot (8)',
+        homeLabel: 'Chop Bot (8)',
+        points: 8,
+        copies: 1,
+        showHomeCard: true,
+        pips: [
+          // Top: 6 white pips (2x3)
+          { x: 32, y: 30, c: 'dark', r: 11 }, { x: 68, y: 30, c: 'dark', r: 11 },
+          { x: 32, y: 60, c: 'dark', r: 11 }, { x: 68, y: 60, c: 'dark', r: 11 },
+          { x: 32, y: 90, c: 'dark', r: 11 }, { x: 68, y: 90, c: 'dark', r: 11 },
+          // Bottom: 2 white pips
+          { x: 32, y: 188, c: 'dark', r: 11 }, { x: 68, y: 188, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'chop_bot_5_3',
+        pairRank: 13,
+        pairGroup: 'chop_bot',
+        category: 'Military',
+        name: 'Chop Bot (8)',
+        homeLabel: 'Chop Bot (8)',
+        points: 8,
+        copies: 1,
+        showHomeCard: false,
+        pips: [
+          // Top: 3 diagonal white pips
+          { x: 72, y: 30, c: 'dark', r: 11 },
+          { x: 50, y: 60, c: 'dark', r: 11 },
+          { x: 28, y: 90, c: 'dark', r: 11 },
+          // Bottom: 5 white pips (quincunx)
+          { x: 30, y: 130, c: 'dark', r: 11 }, { x: 70, y: 130, c: 'dark', r: 11 },
+          { x: 50, y: 160, c: 'dark', r: 11 },
+          { x: 30, y: 190, c: 'dark', r: 11 }, { x: 70, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'chop_chit_5_2',
+        pairRank: 14,
+        pairGroup: 'chop_chit',
+        category: 'Military',
+        name: 'Chop Chut (7)',
+        homeLabel: 'Chop Chut (7)',
+        points: 7,
+        copies: 1,
+        showHomeCard: true,
+        pips: [
+          // Top: 2 white pips
+          { x: 32, y: 32, c: 'dark', r: 11 }, { x: 68, y: 32, c: 'dark', r: 11 },
+          // Bottom: 5 white pips (quincunx)
+          { x: 30, y: 130, c: 'dark', r: 11 }, { x: 70, y: 130, c: 'dark', r: 11 },
+          { x: 50, y: 160, c: 'dark', r: 11 },
+          { x: 30, y: 190, c: 'dark', r: 11 }, { x: 70, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'chop_chit_4_3',
+        pairRank: 14,
+        pairGroup: 'chop_chit',
+        category: 'Military',
+        name: 'Chop Chut (7)',
+        homeLabel: 'Chop Chut (7)',
+        points: 7,
+        copies: 1,
+        showHomeCard: false,
+        pips: [
+          // Top: 4 red pips
+          { x: 32, y: 30, c: 'red', r: 11 }, { x: 68, y: 30, c: 'red', r: 11 },
+          { x: 32, y: 86, c: 'red', r: 11 }, { x: 68, y: 86, c: 'red', r: 11 },
+          // Bottom: 3 diagonal white pips
+          { x: 72, y: 130, c: 'dark', r: 11 },
+          { x: 50, y: 160, c: 'dark', r: 11 },
+          { x: 28, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'chop_ng_3_2',
+        pairRank: 15,
+        pairGroup: 'chop_ng',
+        category: 'Military',
+        name: 'Chop Ng (5)',
+        homeLabel: 'Chop Ng (5)',
+        points: 5,
+        copies: 1,
+        showHomeCard: true,
+        pips: [
+          // Top: 2 white pips
+          { x: 32, y: 32, c: 'dark', r: 11 }, { x: 68, y: 32, c: 'dark', r: 11 },
+          // Bottom: 3 diagonal white pips
+          { x: 72, y: 130, c: 'dark', r: 11 },
+          { x: 50, y: 160, c: 'dark', r: 11 },
+          { x: 28, y: 190, c: 'dark', r: 11 },
+        ]
+      },
+      {
+        id: 'chop_ng_4_1',
+        pairRank: 15,
+        pairGroup: 'chop_ng',
+        category: 'Military',
+        name: 'Chop Ng (5)',
+        homeLabel: 'Chop Ng (5)',
+        points: 5,
+        copies: 1,
+        showHomeCard: false,
+        pips: [
+          // Top: 4 red pips
+          { x: 32, y: 30, c: 'red', r: 11 }, { x: 68, y: 30, c: 'red', r: 11 },
+          { x: 32, y: 86, c: 'red', r: 11 }, { x: 68, y: 86, c: 'red', r: 11 },
+          // Bottom: 1 red pip
+          { x: 50, y: 188, c: 'red', r: 12 },
+        ]
+      }
+    ];
+
+    /**
+     * Build the full 32-tile deck array from the TILES dictionary.
+     */
+    function buildFullDeck() {
+      const deck = [];
+      TILES.forEach((tile) => {
+        for (let i = 0; i < tile.copies; i++) {
+          deck.push({
+            ...tile,
+            uid: `${tile.id}_${i + 1}`
+          });
+        }
+      });
+      return deck;
+    }
+
+    /**
+     * ============================================================================
+     * 2. CLEAN EMOJI-STYLE BLACK SVG TILE RENDERER
+     * ============================================================================
+     * Flat traditional black-faced Pai Gow tiles with a subtle dark border
+     * and high-contrast red (#f43f5e) and crisp white (#f8fafc) pips.
+     */
+    function renderTileSVG(tile, options = {}) {
+      const {
+        widthClass = 'w-14 sm:w-16',
+        extraClass = '',
+        upsideDown = false
+      } = options;
+
+      const pipsMarkup = tile.pips.map((pip) => {
+        const radius = pip.r || 11;
+        const fill = pip.c === 'red' ? '#dc2626' : '#ffffff';
+        return `<circle cx="${pip.x}" cy="${pip.y}" r="${radius}" fill="${fill}" />`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 100 220" class="${widthClass} h-auto select-none drop-shadow-md ${extraClass}" role="img" aria-label="${tile.name}">
+          <g${upsideDown ? ' transform="rotate(180 50 110)"' : ''}>
+            <!-- Sleek pure black tile body matching reference chart -->
+            <rect x="2" y="2" width="96" height="216" rx="14" fill="#090a0f" />
+            <!-- Bold high-contrast red & pure white pips -->
+            ${pipsMarkup}
+          </g>
+        </svg>
+      `;
+    }
+
+    /**
+     * Face-down tile (plain black, same shape as renderTileSVG) used by the 2 Tile Drill.
+     */
+    function renderTileBackSVG(options = {}) {
+      const { widthClass = 'w-14 sm:w-16', extraClass = '' } = options;
+      return `
+        <svg viewBox="0 0 100 220" class="${widthClass} h-auto select-none drop-shadow-md ${extraClass}" role="img" aria-label="Face-down tile">
+          <rect x="2" y="2" width="96" height="216" rx="14" fill="#090a0f" />
+        </svg>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 3. PAI GOW 2-TILE HAND EVALUATOR
+     * ============================================================================
+     * Evaluates any two tiles according to standard casino Pai Gow Tiles rules:
+     *   1. Pair: Two identical tiles OR Gee Joon (3) + Gee Joon (6).
+     *   2. Wong: Teen (12) or Day (2) + any 9-point tile (Chop Gow).
+     *   3. Gong: Teen (12) or Day (2) + any 8-point tile (Yun or Chop Bot).
+     *   4. Standard Points: (tileA + tileB) % 10, maximizing Gee Joon (3 or 6).
+     */
+    function evaluateTwoTiles(tileA, tileB) {
+      // 1. Check Pair (matched id OR matched pairGroup for Gee Joon & Military pairs)
+      const isSameTile = tileA.id === tileB.id;
+      const isMatchedPairGroup =
+        Boolean(tileA.pairGroup) &&
+        tileA.pairGroup === tileB.pairGroup &&
+        tileA.id !== tileB.id;
+
+      if (isSameTile || isMatchedPairGroup) {
+        const isGeeJoonPair = tileA.pairGroup === 'gee_joon';
+        const pairName = isGeeJoonPair ? 'Supreme Pair (Gee Joon)' : `Pair of ${tileA.name}`;
+        return {
+          buttonValue: 'Pair',
+          label: pairName,
+          category: 'Pair',
+          detail: isGeeJoonPair
+            ? 'Highest ranking hand in Pai Gow Tiles (Gee Joon 3 + 6).'
+            : `Matched pair (${tileA.category} Rank #${tileA.pairRank}).`
+        };
+      }
+
+      // Helper for Teen/Day check
+      const isTeenOrDay = (t) => t.id === 'teen' || t.id === 'day';
+
+      // 2. Check Wong (Teen or Day + any 9)
+      if ((isTeenOrDay(tileA) && tileB.points === 9) || (isTeenOrDay(tileB) && tileA.points === 9)) {
+        const anchor = isTeenOrDay(tileA) ? tileA : tileB;
+        return {
+          buttonValue: 'Wong',
+          label: `Wong (${anchor.name} + 9)`,
+          category: 'Wong',
+          detail: 'Second highest hand type: Teen (12) or Day (2) paired with a 9.'
+        };
+      }
+
+      // 3. Check Gong (Teen or Day + any 8)
+      if ((isTeenOrDay(tileA) && tileB.points === 8) || (isTeenOrDay(tileB) && tileA.points === 8)) {
+        const anchor = isTeenOrDay(tileA) ? tileA : tileB;
+        return {
+          buttonValue: 'Gong',
+          label: `Gong (${anchor.name} + 8)`,
+          category: 'Gong',
+          detail: 'Third highest hand type: Teen (12) or Day (2) paired with an 8.'
+        };
+      }
+
+      // 4. Standard Point Total (handling Gee Joon wild 3 or 6)
+      const ptsA = tileA.wildPoints || [tileA.points];
+      const ptsB = tileB.wildPoints || [tileB.points];
+
+      let bestTotal = -1;
+      let bestCombo = [ptsA[0], ptsB[0]];
+
+      for (const a of ptsA) {
+        for (const b of ptsB) {
+          const mod = (a + b) % 10;
+          if (mod > bestTotal) {
+            bestTotal = mod;
+            bestCombo = [a, b];
+          }
+        }
+      }
+
+      const hasGeeJoon = Boolean(tileA.wildPoints || tileB.wildPoints);
+      return {
+        buttonValue: String(bestTotal),
+        label: `${bestTotal} Point${bestTotal === 1 ? '' : 's'}`,
+        category: 'Points',
+        detail: hasGeeJoon
+          ? `Gee Joon counted as ${tileA.wildPoints ? bestCombo[0] : bestCombo[1]} to maximize total (${bestCombo[0]} + ${bestCombo[1]} = ${bestCombo[0] + bestCombo[1]} → ${bestTotal}).`
+          : `${bestCombo[0]} + ${bestCombo[1]} = ${bestCombo[0] + bestCombo[1]} → ${bestTotal} points.`
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 4. EXTENSIBLE DRILL REGISTRY & CONTROLLERS
+     * ============================================================================
+     */
+    const DRILLS = {
+      home: {
+        id: 'home',
+        navLabel: 'Home',
+        badge: '',
+        keypadTitle: 'Hand Value Input',
+        keypadSubtitle: 'Select values in both grids to test or compare hands.',
+        grid1Label: 'High Hand',
+        grid2Label: 'Low Hand',
+        feedbackIntro: 'Choose a value on <strong>Grid 1</strong> and <strong>Grid 2</strong>.',
+        autoSubmitOnBothSelected: false,
+
+        renderLeft(container) {
+          // Display all 32 tiles as 16 matched pairs in a 4x4 grid of pairs.
+          // Each pair sits side by side, and the pairs are packed close together.
+          // The deck is built in order, so consecutive tiles form a pair.
+          const all32Tiles = buildFullDeck();
+          const pairs = [];
+          for (let i = 0; i < all32Tiles.length; i += 2) {
+            pairs.push([all32Tiles[i], all32Tiles[i + 1]]);
+          }
+
+          container.innerHTML = `
+            <div class="mx-auto h-full flex flex-col justify-center py-2">
+              <div class="grid grid-cols-4 gap-x-4 gap-y-3 sm:gap-x-5 sm:gap-y-4 w-fit mx-auto">
+                ${pairs.map((pair) => `
+                  <div class="flex items-center justify-center gap-0.5">
+                    ${pair.map((tile) => renderTileSVG(tile, { widthClass: 'w-9 sm:w-11 md:w-12' })).join('')}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        },
+
+        onEvaluate(selection) {
+          const v1 = selection.grid1;
+          const v2 = selection.grid2;
+          if (!v1 && !v2) {
+            return {
+              status: 'info',
+              message: 'Select a value in Grid 1 and/or Grid 2 to compare hand ranks.'
+            };
+          }
+          const rankWeight = (val) => {
+            if (!val) return -1;
+            if (val === 'Pair') return 100;
+            if (val === 'Wong') return 90;
+            if (val === 'Gong') return 80;
+            return parseInt(val, 10);
+          };
+
+          if (v1 && v2) {
+            const w1 = rankWeight(v1);
+            const w2 = rankWeight(v2);
+            let relation = 'equals';
+            if (w1 > w2) relation = 'outranks';
+            if (w1 < w2) relation = 'ranks below';
+            return {
+              status: 'info',
+              message: `<strong>Grid 1 (${v1})</strong> ${relation} <strong>Grid 2 (${v2})</strong>.`
+            };
+          }
+
+          return {
+            status: 'info',
+            message: `Selected <strong>${v1 || v2}</strong>.`
+          };
+        }
+      },
+
+      'two-tile-drill': {
+        id: 'two-tile-drill',
+        navLabel: '2 Tile Drill',
+        badge: '',
+        keypadTitle: '2 Tile Drill',
+        keypadSubtitle: 'Pick the value of the two tiles.',
+        grid1Label: 'High Hand',
+        grid2Label: 'Low Hand',
+        feedbackIntro: 'Watch the tiles, then pick their value on the <strong>High Hand</strong> grid.',
+        singleGrid: true, // Only the High Hand grid is used; it submits as soon as a value is clicked.
+
+        state: {
+          tiles: [],
+          evaluation: null,
+          flashMs: 2000, // How long the tiles stay face up
+          upsideDown: [false, false], // Per-tile orientation, re-rolled every deal
+          locked: false  // True while a correct answer is being shown
+        },
+        FLASH_OPTIONS_MS: [100, 250, 500, 1000, 2000], // Slider stops, evenly spaced
+
+        /** Reveal time after a correct answer, following the flash slider. */
+        getRevealMs() {
+          const idx = Math.max(0, this.FLASH_OPTIONS_MS.indexOf(this.state.flashMs));
+          return this.REVEAL_OPTIONS_MS[idx];
+        },
+        FACE_DOWN_DELAY_MS: 1000, // Face-down pause before each flash (on open and between pairs)
+        REVEAL_OPTIONS_MS: [500, 600, 800, 1000, 1200], // How long a solved pair stays face up; matches FLASH_OPTIONS_MS stop-for-stop
+        timers: { start: null, flash: null, advance: null, retry: null },
+
+        clearTimers() {
+          Object.keys(this.timers).forEach((k) => {
+            clearTimeout(this.timers[k]);
+            this.timers[k] = null;
+          });
+        },
+
+        dealNewHand() {
+          const deck = buildFullDeck();
+          // Fisher-Yates shuffle
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+          this.state.tiles = [deck[0], deck[1]];
+          this.state.evaluation = evaluateTwoTiles(deck[0], deck[1]);
+          // Each tile has a 50% chance of being shown upside down
+          this.state.upsideDown = [Math.random() < 0.5, Math.random() < 0.5];
+          this.state.locked = false;
+        },
+
+        onEnter() {
+          this.clearTimers();
+          this.dealNewHand();
+        },
+
+        onLeave() {
+          this.clearTimers();
+        },
+
+        /** Flip both tiles face up (true) or face down (false). */
+        setFaceUp(isUp) {
+          document.querySelectorAll('#two-tile-row .tile-flip').forEach((el) => {
+            el.classList.toggle('is-up', isUp);
+          });
+        },
+
+        /** Show the current tiles for flashMs, then turn them face down. */
+        flash() {
+          clearTimeout(this.timers.start);
+          clearTimeout(this.timers.flash);
+          this.setFaceUp(true);
+          this.timers.flash = setTimeout(() => {
+            this.setFaceUp(false);
+            this.timers.flash = null;
+          }, this.state.flashMs);
+        },
+
+        /** Keep the tiles face down for FACE_DOWN_DELAY_MS, then flash them. */
+        flashAfterDelay() {
+          clearTimeout(this.timers.start);
+          this.timers.start = setTimeout(() => {
+            this.timers.start = null;
+            this.flash();
+          }, this.FACE_DOWN_DELAY_MS);
+        },
+
+        flashAgain() {
+          if (this.state.locked) return;
+          this.flash();
+        },
+
+        /** Draw the two tiles (face down unless faceUp is true). */
+        renderTiles(faceUp = false) {
+          const row = document.getElementById('two-tile-row');
+          if (!row) return;
+          row.innerHTML = this.state.tiles.map((tile, i) => `
+            <div class="tile-flip ${faceUp ? 'is-up' : ''} w-24 sm:w-32 md:w-36">
+              <div class="tile-inner">
+                <div class="tile-face">${renderTileSVG(tile, { widthClass: 'w-full', upsideDown: this.state.upsideDown[i] })}</div>
+                <div class="tile-face tile-back">${renderTileBackSVG({ widthClass: 'w-full' })}</div>
+              </div>
+            </div>
+          `).join('');
+          void row.offsetWidth; // commit the starting state so a later flip animates
+        },
+
+        shake() {
+          const row = document.getElementById('two-tile-row');
+          if (!row) return;
+          row.classList.remove('tile-shake');
+          void row.offsetWidth; // restart the animation if it is already running
+          row.classList.add('tile-shake');
+        },
+
+        formatFlash(ms) {
+          return `${ms / 1000}s`;
+        },
+
+        renderLeft(container) {
+          const options = this.FLASH_OPTIONS_MS;
+          const currentIdx = Math.max(0, options.indexOf(this.state.flashMs));
+
+          container.innerHTML = `
+            <div class="min-h-[60vh] flex flex-col items-center justify-center gap-12 py-6">
+              <div id="two-tile-row" class="flex items-center justify-center gap-5 sm:gap-8"></div>
+
+              <div class="flex flex-col items-center gap-4">
+                <button
+                  id="btn-flash-again"
+                  type="button"
+                  class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-brass-500 to-brass-400 hover:from-brass-400 hover:to-brass-300 text-felt-950 font-extrabold text-sm shadow-md transition transform active:scale-95 cursor-pointer"
+                >
+                  Flash Again
+                </button>
+
+                <div class="flex items-center gap-3 text-xs text-emerald-200/85">
+                  <label for="flash-time-slider" class="font-semibold">Flash time</label>
+                  <div class="w-44 sm:w-60">
+                    <input
+                      id="flash-time-slider"
+                      type="range"
+                      min="0"
+                      max="${options.length - 1}"
+                      step="1"
+                      value="${currentIdx}"
+                      class="w-full cursor-pointer"
+                    />
+                    <div id="flash-time-ticks" class="mt-1 font-mono text-[11px]" style="position:relative;height:16px">
+                      ${options.map((ms, i) => `
+                        <span
+                          data-ms="${ms}"
+                          style="position:absolute;top:0;white-space:nowrap;transform:translateX(-50%);left:calc(8px + (100% - 16px) * ${i} / ${options.length - 1})"
+                        >${this.formatFlash(ms)}</span>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const updateTicks = () => {
+            document.querySelectorAll('#flash-time-ticks span').forEach((el) => {
+              const isCurrent = Number(el.dataset.ms) === this.state.flashMs;
+              el.className = isCurrent ? 'text-brass-400 font-bold' : 'text-emerald-300/60';
+            });
+          };
+          updateTicks();
+
+          document.getElementById('btn-flash-again').addEventListener('click', () => this.flashAgain());
+          document.getElementById('flash-time-slider').addEventListener('input', (e) => {
+            this.state.flashMs = options[parseInt(e.target.value, 10)];
+            updateTicks();
+          });
+
+          this.renderTiles(false);
+          this.flashAfterDelay();
+        },
+
+        onEvaluate(selection) {
+          const pick = selection.grid1;
+          if (!pick || this.state.locked) return null;
+
+          const correctValue = this.state.evaluation.buttonValue;
+
+          if (pick === correctValue) {
+            // Correct: show the pair, flip it face down, pause, then deal and flash the next pair.
+            this.state.locked = true;
+            clearTimeout(this.timers.start);
+            clearTimeout(this.timers.flash);
+            this.setFaceUp(true);
+            this.timers.advance = setTimeout(() => {
+              this.setFaceUp(false);
+              this.timers.advance = setTimeout(() => {
+                this.timers.advance = null;
+                this.dealNewHand();
+                App.resetGrids(false);
+                this.renderTiles(false);
+                this.flash();
+                App.setFeedbackBanner('info', this.feedbackIntro);
+              }, this.FACE_DOWN_DELAY_MS);
+            }, this.getRevealMs());
+            return {
+              status: 'success',
+              message: `<strong>Correct!</strong> That hand is <strong>${correctValue}</strong>.`
+            };
+          }
+
+          // Wrong: shake the tiles and let the person try again.
+          this.shake();
+          clearTimeout(this.timers.retry);
+          this.timers.retry = setTimeout(() => {
+            this.timers.retry = null;
+            if (!this.state.locked && App.currentViewId === this.id) {
+              App.selection.grid1 = null;
+              App.updateGridVisualState();
+            }
+          }, 450);
+          return {
+            status: 'error',
+            message: 'Not quite &mdash; try again.'
+          };
+        }
+      },
+
+      'test-drill': {
+        id: 'test-drill',
+        navLabel: 'Test Drill',
+        badge: '',
+        keypadTitle: 'Test Drill',
+        keypadSubtitle: '',
+        grid1Label: 'High Hand',
+        grid2Label: 'Low Hand',
+        hideKeypad: true, // Just tiles + a Next Hand button; no input grids
+
+        state: { tiles: [], upsideDown: [false, false] },
+
+        dealNewHand() {
+          const deck = buildFullDeck();
+          // Fisher-Yates shuffle
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+          this.state.tiles = [deck[0], deck[1]];
+          // Each tile has a 50% chance of being shown upside down
+          this.state.upsideDown = [Math.random() < 0.5, Math.random() < 0.5];
+        },
+
+        onEnter() {
+          this.dealNewHand();
+        },
+
+        renderTiles() {
+          const row = document.getElementById('test-tile-row');
+          if (!row) return;
+          row.innerHTML = this.state.tiles.map((tile, i) =>
+            renderTileSVG(tile, { widthClass: 'w-24 sm:w-32 md:w-36', upsideDown: this.state.upsideDown[i] })
+          ).join('');
+        },
+
+        renderLeft(container) {
+          container.innerHTML = `
+            <div class="min-h-[60vh] flex flex-col items-center justify-center gap-12 py-6">
+              <div id="test-tile-row" class="flex items-center justify-center gap-5 sm:gap-8"></div>
+              <button
+                id="btn-next-hand"
+                type="button"
+                class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-brass-500 to-brass-400 hover:from-brass-400 hover:to-brass-300 text-felt-950 font-extrabold text-sm shadow-md transition transform active:scale-95 cursor-pointer"
+              >
+                Next Hand
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-next-hand').addEventListener('click', () => {
+            this.dealNewHand();
+            this.renderTiles();
+          });
+          this.renderTiles();
+        }
+      }
+
+      /*
+       * FUTURE DRILL TEMPLATE (Uncomment & customize anytime):
+       * 'four-tile-house-way': {
+       *   id: 'four-tile-house-way',
+       *   navLabel: '4 Tile House Way',
+       *   badge: 'Soon',
+       *   keypadTitle: 'Set High & Low Hands',
+       *   keypadSubtitle: 'Set the optimal High and Low 2-tile hands.',
+       *   grid1Label: 'High Hand (2 Tiles)',
+       *   grid2Label: 'Low Hand (2 Tiles)',
+       *   autoSubmitOnBothSelected: true,
+       *   renderLeft(container) { ... },
+       *   onEvaluate(selection) { ... }
+       * }
+       */
+    };
+
+    /**
+     * ============================================================================
+     * 5. MAIN APPLICATION CONTROLLER & KEYPAD UI ENGINE
+     * ============================================================================
+     */
+    const BUTTON_VALUES = [
+      '0', '1', '2', '3', '4',
+      '5', '6', '7', '8', '9',
+      'Gong', 'Wong', 'Pair'
+    ];
+
+    const App = {
+      currentViewId: 'home',
+      selection: {
+        grid1: null,
+        grid2: null
+      },
+
+      init() {
+        this.renderNavigation();
+        this.renderButtonGrids();
+        this.bindGlobalControls();
+        this.switchView('home');
+      },
+
+      /**
+       * Renders top navigation tabs dynamically from the DRILLS registry.
+       */
+      renderNavigation() {
+        const navContainer = document.getElementById('top-nav-links');
+        navContainer.innerHTML = Object.values(DRILLS).map((drill) => {
+          const isActive = drill.id === this.currentViewId;
+          return `
+            <button
+              type="button"
+              data-nav-id="${drill.id}"
+              onclick="App.switchView('${drill.id}')"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+                isActive
+                  ? 'bg-brass-500 text-felt-950 shadow-md font-bold'
+                  : 'text-emerald-100/85 hover:text-white hover:bg-felt-800/80 border border-transparent hover:border-emerald-700/60'
+              }"
+            >
+              <span>${drill.navLabel}</span>
+              ${drill.badge ? `
+                <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-md ${
+                  isActive ? 'bg-felt-950/20 text-felt-950' : 'bg-felt-800 text-emerald-300'
+                }">
+                  ${drill.badge}
+                </span>
+              ` : ''}
+            </button>
+          `;
+        }).join('');
+      },
+
+      /**
+       * Builds the two identical 13-button grids (0-9, Gong, Wong, Pair) on the right panel.
+       */
+      renderButtonGrids() {
+        [1, 2].forEach((gridNum) => {
+          const container = document.getElementById(`grid-${gridNum}-buttons`);
+          container.innerHTML = BUTTON_VALUES.map((val) => {
+            const isSpecial = isNaN(Number(val));
+            // Special buttons (Gong, Wong, Pair) span nicely on the bottom row
+            const spanClass = isSpecial
+              ? (val === 'Pair' ? 'col-span-5 sm:col-span-5' : 'col-span-5 sm:col-span-5')
+              : 'col-span-1';
+
+            // Make Gong, Wong, Pair sit in a clean 3-column row at the bottom using custom grid layout
+            return `
+              <button
+                type="button"
+                data-grid="${gridNum}"
+                data-value="${val}"
+                onclick="App.selectGridValue(${gridNum}, '${val}')"
+                class="grid-btn py-2.5 px-1 rounded-xl font-mono text-xs sm:text-sm font-bold border transition transform active:scale-95 cursor-pointer ${
+                  isSpecial
+                    ? 'bg-felt-800/95 border-brass-500/40 text-brass-300 hover:bg-felt-700 hover:border-brass-400'
+                    : 'bg-felt-900 border-emerald-800/90 text-white hover:bg-felt-800 hover:border-emerald-500'
+                }"
+              >
+                ${val}
+              </button>
+            `;
+          }).join('');
+
+          // Adjust bottom 3 buttons (Gong, Wong, Pair) to share the bottom row cleanly
+          const buttons = container.querySelectorAll('button');
+          // Indices 10, 11, 12 are Gong, Wong, Pair. Let's wrap or span them cleanly in a 6-col or 15-col subgrid:
+          container.className = 'grid grid-cols-5 gap-2';
+          buttons[10].classList.add('col-span-2'); // Wong
+          buttons[11].classList.add('col-span-2'); // Gong
+          buttons[12].classList.add('col-span-1'); // Pair
+        });
+      },
+
+      bindGlobalControls() {
+        document.getElementById('btn-clear-grids').addEventListener('click', () => {
+          this.resetGrids();
+        });
+
+        document.getElementById('btn-submit-selection').addEventListener('click', () => {
+          this.triggerEvaluation();
+        });
+      },
+
+      switchView(viewId) {
+        if (!DRILLS[viewId]) return;
+
+        // Let the view we are leaving clean up (timers, etc.)
+        const previousModule = DRILLS[this.currentViewId];
+        if (previousModule && typeof previousModule.onLeave === 'function') {
+          previousModule.onLeave();
+        }
+
+        this.currentViewId = viewId;
+        const activeModule = DRILLS[viewId];
+
+        if (typeof activeModule.onEnter === 'function') {
+          activeModule.onEnter();
+        }
+
+        // Update nav highlight
+        this.renderNavigation();
+
+        // Update Right Panel headers for active context
+        document.getElementById('keypad-title').textContent = activeModule.keypadTitle;
+        document.getElementById('keypad-subtitle').textContent = activeModule.keypadSubtitle;
+        document.getElementById('grid-1-label').textContent = activeModule.grid1Label;
+        document.getElementById('grid-2-label').textContent = activeModule.grid2Label;
+
+        // Single-grid drills hide the Low Hand grid and the Reset / Evaluate buttons
+        const isSingleGrid = Boolean(activeModule.singleGrid);
+        document.getElementById('grid-2-card').style.display = isSingleGrid ? 'none' : '';
+        document.getElementById('panel-actions').style.display = isSingleGrid ? 'none' : '';
+        if (activeModule.feedbackIntro) {
+          this.setFeedbackBanner('info', activeModule.feedbackIntro);
+        }
+
+        // Drills without a keypad hide the right panel and let the tiles use the full width
+        const hideKeypad = Boolean(activeModule.hideKeypad);
+        document.getElementById('right-panel').style.display = hideKeypad ? 'none' : '';
+        document.getElementById('left-panel').style.gridColumn = hideKeypad ? '1 / -1' : '';
+
+        // Reset grids cleanly when switching modes
+        this.resetGrids(false);
+
+        // Render Left Panel view
+        const leftPanel = document.getElementById('left-panel');
+        activeModule.renderLeft(leftPanel);
+      },
+
+      selectGridValue(gridNum, value) {
+        const key = `grid${gridNum}`;
+        const activeModule = DRILLS[this.currentViewId];
+
+        // Single-grid drills: a click on the High Hand grid is the answer
+        if (activeModule.singleGrid) {
+          if (gridNum !== 1) return;
+          this.selection.grid1 = value;
+          this.updateGridVisualState();
+          this.triggerEvaluation();
+          return;
+        }
+
+        // Toggle off if clicking same value before submission
+        this.selection[key] = this.selection[key] === value ? null : value;
+        this.updateGridVisualState();
+
+        if (
+          activeModule.autoSubmitOnBothSelected &&
+          this.selection.grid1 &&
+          this.selection.grid2
+        ) {
+          this.triggerEvaluation();
+        } else if (!activeModule.autoSubmitOnBothSelected) {
+          this.triggerEvaluation();
+        }
+      },
+
+      updateGridVisualState() {
+        [1, 2].forEach((gridNum) => {
+          const selectedVal = this.selection[`grid${gridNum}`];
+          const badge = document.getElementById(`grid-${gridNum}-badge`);
+          badge.textContent = selectedVal || 'None';
+          badge.className = selectedVal
+            ? 'font-mono text-xs px-2.5 py-0.5 rounded-md bg-brass-500 text-felt-950 font-bold'
+            : 'font-mono text-xs px-2.5 py-0.5 rounded-md bg-felt-800 text-emerald-300 border border-emerald-700/50';
+
+          const btns = document.querySelectorAll(`#grid-${gridNum}-buttons button`);
+          btns.forEach((btn) => {
+            const isMatch = btn.dataset.value === selectedVal;
+            const isSpecial = isNaN(Number(btn.dataset.value));
+
+            if (isMatch) {
+              btn.className = `grid-btn py-2.5 px-1 rounded-xl font-mono text-xs sm:text-sm font-extrabold border-2 border-white bg-brass-500 text-felt-950 shadow-lg scale-[1.03] transition cursor-pointer ${
+                btn.dataset.value === 'Wong' || btn.dataset.value === 'Gong' ? 'col-span-2' : ''
+              }`;
+            } else {
+              btn.className = `grid-btn py-2.5 px-1 rounded-xl font-mono text-xs sm:text-sm font-bold border transition transform active:scale-95 cursor-pointer ${
+                isSpecial
+                  ? 'bg-felt-800/95 border-brass-500/40 text-brass-300 hover:bg-felt-700 hover:border-brass-400'
+                  : 'bg-felt-900 border-emerald-800/90 text-white hover:bg-felt-800 hover:border-emerald-500'
+              } ${btn.dataset.value === 'Wong' || btn.dataset.value === 'Gong' ? 'col-span-2' : ''}`;
+            }
+          });
+        });
+      },
+
+      resetGrids(updateFeedback = true) {
+        this.selection.grid1 = null;
+        this.selection.grid2 = null;
+        this.updateGridVisualState();
+
+        if (updateFeedback) {
+          this.setFeedbackBanner(
+            'info',
+            'Grids cleared. Select a value on <strong>Grid 1</strong> and <strong>Grid 2</strong>.'
+          );
+        }
+      },
+
+      triggerEvaluation() {
+        const activeModule = DRILLS[this.currentViewId];
+        if (typeof activeModule.onEvaluate === 'function') {
+          const result = activeModule.onEvaluate(this.selection);
+          if (result) {
+            this.setFeedbackBanner(result.status, result.message);
+          }
+        }
+      },
+
+      setFeedbackBanner(status, htmlMessage) {
+        const box = document.getElementById('right-panel-feedback');
+        const text = document.getElementById('right-feedback-text');
+        text.innerHTML = htmlMessage;
+
+        const borderMap = {
+          info: 'border-emerald-800/70 bg-felt-950/85',
+          warning: 'border-amber-500/70 bg-amber-950/40',
+          success: 'border-emerald-500/80 bg-emerald-950/70',
+          error: 'border-rose-500/80 bg-rose-950/70'
+        };
+
+        box.className = `rounded-2xl border p-4 sm:p-5 transition-all ${borderMap[status] || borderMap.info}`;
+      }
+    };
+
+    // Bootstrap app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      App.init();
+    });
+  </script>
+</body>
+</html>
