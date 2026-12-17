@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three Card Poker — TPPP Table Trainer</title>
+  <style>
+    :root {
+      --felt: #0b3d24;
+      --bar: #062415;
+      --panel: #09301c;
+      --opt: #1e563a;
+      --opt-hover: #28724d;
+      --opt-selected: #d4ac0d;
+      --gold: #f1c40f;
+      --good: #2ecc71;
+      --bad: #ff7675;
+      --raised-light: rgba(255, 255, 255, 0.28);
+      --raised-dark: rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--felt);
+      color: #fff;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    /* ---------- Top score bar ---------- */
+    .topbar {
+      background: var(--bar);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .home-link {
+      justify-self: start;
+      color: #ecf0f1;
+      font-size: 10pt;
+      font-weight: 700;
+      text-decoration: none;
+      opacity: 0.85;
+    }
+    .home-link:hover { opacity: 1; text-decoration: underline; }
+
+    .score {
+      color: var(--gold);
+      font-size: 13pt;
+      font-weight: 700;
+      white-space: pre;
+      text-align: center;
+    }
+
+    /* ---------- Hands ---------- */
+    .area {
+      padding: 8px 0;
+      text-align: center;
+    }
+
+    .area h2 {
+      margin: 0 0 4px;
+      font-size: 13pt;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
+      min-height: 120px;
+    }
+
+    .card {
+      width: 80px;
+      height: 112px;
+      margin: 0 8px;
+      background: #fff;
+      border: 2px solid;
+      border-color: #ffffff #8c8c8c #8c8c8c #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 19pt;
+      font-weight: 700;
+      line-height: 1.25;
+      user-select: none;
+    }
+    .card.red { color: #c0392b; }
+    .card.black { color: #1a1a1a; }
+
+    /* ---------- Betting / resolution grid ---------- */
+    .bets {
+      width: max-content;
+      max-width: calc(100% - 24px);
+      margin: 8px auto;
+      padding: 12px 20px;
+      background: var(--panel);
+      border: 3px ridge #3f6e55;
+    }
+
+    .bet-row {
+      display: grid;
+      grid-template-columns: 440px repeat(3, auto);
+      align-items: center;
+      column-gap: 12px;
+    }
+
+    .label-cell {
+      min-height: 46px;
+      margin: 6px 5px;
+    }
+
+    .bet-label {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .bet-feedback {
+      margin-top: 1px;
+      min-height: 1.3em;
+      font-size: 9pt;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--gold);
+    }
+
+    .opt { display: block; margin: 6px 0; cursor: pointer; }
+
+    .opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opt span {
+      display: block;
+      min-width: 92px;
+      padding: 7px 0;
+      text-align: center;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #fff;
+      background: var(--opt);
+      border: 2px solid;
+      border-color: var(--raised-light) var(--raised-dark) var(--raised-dark) var(--raised-light);
+      user-select: none;
+    }
+    .opt:hover span { background: var(--opt-hover); }
+
+    .opt input:checked + span {
+      background: var(--opt-selected);
+      color: #1a1a1a;
+      border-color: var(--raised-dark) var(--raised-light) var(--raised-light) var(--raised-dark);
+    }
+
+    .opt input:focus-visible + span {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    /* ---------- Controls + summary banner ---------- */
+    .controls {
+      max-width: 760px;
+      min-height: 115px;
+      margin: 6px auto;
+      padding: 6px 12px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .action {
+      padding: 7px 20px;
+      font: 700 12pt 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #fff;
+      border: 2px solid;
+      border-color: var(--raised-light) var(--raised-dark) var(--raised-dark) var(--raised-light);
+      cursor: pointer;
+    }
+    .action:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .action:active:not(:disabled) {
+      border-color: var(--raised-dark) var(--raised-light) var(--raised-light) var(--raised-dark);
+    }
+    .action:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    #submit-btn { background: #27ae60; }
+    #next-btn { background: #2980b9; }
+
+    .summary {
+      min-height: 2.8em;
+      margin-top: 10px;
+      font-size: 11pt;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #fff;
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 820px) {
+      .topbar { grid-template-columns: 1fr; row-gap: 6px; justify-items: center; }
+      .home-link { justify-self: center; }
+      .score { font-size: 11pt; }
+
+      .bets { width: auto; padding: 12px; }
+      .bet-row { grid-template-columns: repeat(3, 1fr); column-gap: 8px; }
+      .label-cell { grid-column: 1 / -1; margin: 10px 0 0; }
+      .opt span { min-width: 0; }
+    }
+
+    @media (max-width: 420px) {
+      .card { width: 70px; height: 98px; margin: 0 5px; font-size: 17pt; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="home-link" href="index.html">← All Games</a>
+    <div id="score" class="score">Accuracy: 0/0 (0%)  |  Streak: 0</div>
+    <span></span>
+  </header>
+
+  <main>
+    <section class="area">
+      <h2>DEALER HAND</h2>
+      <div id="dealer-cards" class="cards"></div>
+    </section>
+
+    <section class="area">
+      <h2>PLAYER HAND</h2>
+      <div id="player-cards" class="cards"></div>
+    </section>
+
+    <section id="bets" class="bets" aria-label="Wager resolution"></section>
+
+    <section class="controls">
+      <div class="buttons">
+        <button id="submit-btn" class="action" type="button">VERIFY RESOLUTION</button>
+        <button id="next-btn" class="action" type="button" disabled>NEXT HAND  ➔</button>
+      </div>
+      <div id="summary" class="summary" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    // --- CARD & POKER EVALUATION LOGIC ---
+
+    const SUITS = ['♠', '♥', '♦', '♣'];
+    const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+    const RANK_VALUES = Object.fromEntries(RANKS.map((r, i) => [r, i + 2]));
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function createDeck() {
+      const deck = [];
+      for (const suit of SUITS) {
+        for (const rank of RANKS) {
+          deck.push({ rank, suit, value: RANK_VALUES[rank] });
+        }
+      }
+      return shuffle(deck);
+    }
+
+    function combinations(arr, k) {
+      const result = [];
+      const combo = [];
+      (function walk(start) {
+        if (combo.length === k) {
+          result.push(combo.slice());
+          return;
+        }
+        for (let i = start; i < arr.length; i++) {
+          combo.push(arr[i]);
+          walk(i + 1);
+          combo.pop();
+        }
+      })(0);
+      return result;
+    }
+
+    // Lexicographic comparison of number arrays (like Python list/tuple comparison)
+    function cmpArr(a, b) {
+      const n = Math.min(a.length, b.length);
+      for (let i = 0; i < n; i++) {
+        if (a[i] !== b[i]) return a[i] - b[i];
+      }
+      return a.length - b.length;
+    }
+
+    // Compare two evaluations of the form [rank, tieBreakers, ...]
+    function cmpEval(a, b) {
+      if (a[0] !== b[0]) return a[0] - b[0];
+      return cmpArr(a[1], b[1]);
+    }
+
+    const sameArr = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+    const descending = (a, b) => b - a;
+
+    function eval3Card(cards) {
+      const vals = cards.map((c) => c.value).sort(descending);
+      const suits = cards.map((c) => c.suit);
+      const isFlush = new Set(suits).size === 1;
+
+      const isWheel = sameArr(vals, [14, 3, 2]);
+      const isStraight = (vals[0] - vals[1] === 1 && vals[1] - vals[2] === 1) || isWheel;
+      const straightVals = isWheel ? [3, 2, 1] : vals;
+
+      if (isStraight && isFlush) return [6, straightVals, 'Straight Flush'];
+      if (vals[0] === vals[1] && vals[1] === vals[2]) return [5, vals, 'Three of a Kind'];
+      if (isStraight) return [4, straightVals, 'Straight'];
+      if (isFlush) return [3, vals, 'Flush'];
+      if (vals[0] === vals[1] || vals[1] === vals[2]) {
+        const pairVal = vals[1];
+        const kicker = vals[0] === vals[1] ? vals[2] : vals[0];
+        return [2, [pairVal, kicker], 'Pair'];
+      }
+      return [1, vals, 'High Card'];
+    }
+
+    function eval5Card(cards) {
+      const vals = cards.map((c) => c.value).sort(descending);
+      const suits = cards.map((c) => c.suit);
+      const isFlush = new Set(suits).size === 1;
+
+      const uniqueVals = [...new Set(vals)].sort(descending);
+      let isStraight = false;
+      let straightHigh = 0;
+      if (uniqueVals.length === 5) {
+        if (uniqueVals[0] - uniqueVals[4] === 4) {
+          isStraight = true;
+          straightHigh = uniqueVals[0];
+        } else if (sameArr(uniqueVals, [14, 5, 4, 3, 2])) {
+          isStraight = true;
+          straightHigh = 5;
+        }
+      }
+
+      const counts = {};
+      for (const v of vals) counts[v] = (counts[v] || 0) + 1;
+      const freqSorted = uniqueVals.slice().sort((a, b) => (counts[b] - counts[a]) || (b - a));
+      const frequencies = Object.values(counts).sort(descending);
+
+      if (isStraight && isFlush) {
+        if (straightHigh === 14) return [10, [14], 'Royal Flush'];
+        return [9, [straightHigh], 'Straight Flush'];
+      }
+      if (sameArr(frequencies, [4, 1])) return [8, freqSorted, 'Four of a Kind'];
+      if (sameArr(frequencies, [3, 2])) return [7, freqSorted, 'Full House'];
+      if (isFlush) return [6, vals, 'Flush'];
+      if (isStraight) return [5, [straightHigh], 'Straight'];
+      if (sameArr(frequencies, [3, 1, 1])) return [4, freqSorted, 'Three of a Kind'];
+      if (sameArr(frequencies, [2, 2, 1])) return [3, freqSorted, 'Two Pair'];
+      if (sameArr(frequencies, [2, 1, 1, 1])) return [2, freqSorted, 'One Pair'];
+      return [1, vals, 'High Card'];
+    }
+
+    function eval6CardBonus(sixCards) {
+      let best = [0, [], ''];
+      for (const combo of combinations(sixCards, 5)) {
+        const res = eval5Card(combo);
+        if (cmpEval(res, best) > 0) best = res;
+      }
+      return best;
+    }
+
+    // --- APP STATE ---
+
+    const app = {
+      streak: 0,
+      totalHands: 0,
+      correctHands: 0,
+      dealerHand: [],
+      roundPlayerHands: [],
+      roundPlayerIdx: 0,
+      correctAnswers: {},
+      explanations: {},
+    };
+
+    const BETS = [
+      ['6-Card Bonus', '6_card'],
+      ['Pair Plus Bonus', '3_card'],
+      ['Ante Bet', 'ante'],
+      ['Play Bet', 'play'],
+    ];
+    const OUTCOMES = ['Win', 'Lose', 'Push'];
+
+    const COLORS = { gold: '#f1c40f', good: '#2ecc71', bad: '#ff7675', white: '#fff' };
+
+    const el = {
+      score: document.getElementById('score'),
+      dealer: document.getElementById('dealer-cards'),
+      player: document.getElementById('player-cards'),
+      bets: document.getElementById('bets'),
+      submit: document.getElementById('submit-btn'),
+      next: document.getElementById('next-btn'),
+      summary: document.getElementById('summary'),
+      feedback: {},
+    };
+
+    // --- UI ---
+
+    function buildBetGrid() {
+      for (const [labelText, key] of BETS) {
+        const row = document.createElement('div');
+        row.className = 'bet-row';
+
+        const cell = document.createElement('div');
+        cell.className = 'label-cell';
+
+        const label = document.createElement('div');
+        label.className = 'bet-label';
+        label.textContent = labelText;
+
+        const fb = document.createElement('div');
+        fb.className = 'bet-feedback';
+        el.feedback[key] = fb;
+
+        cell.append(label, fb);
+        row.appendChild(cell);
+
+        for (const outcome of OUTCOMES) {
+          const opt = document.createElement('label');
+          opt.className = 'opt';
+
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = key;
+          input.value = outcome;
+
+          const face = document.createElement('span');
+          face.textContent = outcome.toUpperCase();
+
+          opt.append(input, face);
+          row.appendChild(opt);
+        }
+
+        el.bets.appendChild(row);
+      }
+    }
+
+    function renderCards(container, cards) {
+      container.replaceChildren();
+      for (const card of cards) {
+        const box = document.createElement('div');
+        box.className = 'card ' + (card.suit === '♥' || card.suit === '♦' ? 'red' : 'black');
+        const rank = document.createElement('div');
+        rank.textContent = card.rank;
+        const suit = document.createElement('div');
+        suit.textContent = card.suit;
+        box.append(rank, suit);
+        container.appendChild(box);
+      }
+    }
+
+    function setSummary(text, color) {
+      el.summary.textContent = text;
+      el.summary.style.color = color;
+    }
+
+    function getSelection(key) {
+      const checked = document.querySelector(`input[name="${key}"]:checked`);
+      return checked ? checked.value : '';
+    }
+
+    function resetRoundUI() {
+      document.querySelectorAll('.bets input').forEach((input) => { input.checked = false; });
+      for (const key of Object.keys(el.feedback)) {
+        el.feedback[key].textContent = '';
+        el.feedback[key].style.color = COLORS.gold;
+      }
+      setSummary('', COLORS.white);
+      el.submit.disabled = false;
+      el.next.disabled = true;
+    }
+
+    function displayCurrentHand() {
+      renderCards(el.dealer, app.dealerHand);
+      renderCards(el.player, app.roundPlayerHands[app.roundPlayerIdx]);
+      calculateGroundTruth();
+    }
+
+    // --- GAME FLOW ---
+
+    function startNewRound() {
+      resetRoundUI();
+
+      // Hidden count of 3-5 consecutive player hands for this dealer hand
+      const numPlayerHands = 3 + Math.floor(Math.random() * 3);
+
+      // Reroll up to 10 times so at least one player hand in the round has a 6-card bonus win
+      for (let attempt = 0; attempt < 10; attempt++) {
+        const deck = createDeck();
+        const dealer = deck.slice(0, 3);
+        const players = [];
+        for (let i = 0; i < numPlayerHands; i++) {
+          players.push(deck.slice(3 + 3 * i, 3 + 3 * (i + 1)));
+        }
+        const hasBonusWin = players.some((p) => eval6CardBonus(dealer.concat(p))[0] >= 4);
+        app.dealerHand = dealer;
+        app.roundPlayerHands = players;
+        if (hasBonusWin) break;
+      }
+
+      app.roundPlayerIdx = 0;
+      displayCurrentHand();
+    }
+
+    function dealNewHand() {
+      if (app.roundPlayerIdx + 1 < app.roundPlayerHands.length) {
+        app.roundPlayerIdx += 1;
+        resetRoundUI();
+        displayCurrentHand();
+      } else {
+        startNewRound();
+      }
+    }
+
+    function calculateGroundTruth() {
+      const playerHand = app.roundPlayerHands[app.roundPlayerIdx];
+      const [dRank, dTie, dName] = eval3Card(app.dealerHand);
+      const [pRank, pTie, pName] = eval3Card(playerHand);
+      const [sixRank, , sixName] = eval6CardBonus(app.dealerHand.concat(playerHand));
+
+      const answers = app.correctAnswers;
+      const why = app.explanations;
+
+      if (sixRank >= 4) {
+        answers['6_card'] = 'Win';
+        why['6_card'] = `${sixName}`;
+      } else {
+        answers['6_card'] = 'Lose';
+        why['6_card'] = `Best hand is ${sixName}`;
+      }
+
+      if (pRank >= 2) {
+        answers['3_card'] = 'Win';
+        why['3_card'] = `${pName}`;
+      } else {
+        answers['3_card'] = 'Lose';
+        why['3_card'] = `${pName} (needs Pair+)`;
+      }
+
+      const dealerQualifies = dRank > 1 || (dRank === 1 && dTie[0] >= 12);
+
+      const valueToRank = Object.fromEntries(RANKS.map((r) => [RANK_VALUES[r], r]));
+      const dHigh = dTie.length ? (valueToRank[dTie[0]] ?? String(dTie[0])) : dName;
+
+      if (!dealerQualifies) {
+        answers.ante = 'Win';
+        answers.play = 'Push';
+        why.ante = `dealer ${dHigh} High (no qualify)`;
+        why.play = `dealer ${dHigh} High (no qualify)`;
+      } else {
+        const cmp = cmpEval([pRank, pTie], [dRank, dTie]);
+        if (cmp > 0) {
+          answers.ante = 'Win';
+          answers.play = 'Win';
+          why.ante = `${pName} beats ${dName}`;
+          why.play = `${pName} beats ${dName}`;
+        } else if (cmp < 0) {
+          answers.ante = 'Lose';
+          answers.play = 'Lose';
+          why.ante = `${dName} beats ${pName}`;
+          why.play = `${dName} beats ${pName}`;
+        } else {
+          answers.ante = 'Push';
+          answers.play = 'Push';
+          why.ante = `Tie (${pName})`;
+          why.play = `Tie (${pName})`;
+        }
+      }
+    }
+
+    function updateScore() {
+      const pct = Math.trunc((app.correctHands / app.totalHands) * 100);
+      el.score.textContent =
+        `Accuracy: ${app.correctHands}/${app.totalHands} (${pct}%)  |  Streak: ${app.streak}`;
+    }
+
+    function checkAnswers() {
+      if (el.submit.disabled) return;
+
+      if (BETS.some(([, key]) => !getSelection(key))) {
+        setSummary('⚠ Please select Win, Lose, or Push for all 4 wagers.', '#f39c12');
+        return;
+      }
+
+      app.totalHands += 1;
+      let allCorrect = true;
+
+      for (const [, key] of BETS) {
+        const userChoice = getSelection(key);
+        const actual = app.correctAnswers[key];
+        const fb = el.feedback[key];
+        if (userChoice === actual) {
+          fb.textContent = `✔ ${actual} — ${app.explanations[key]}`;
+          fb.style.color = COLORS.good;
+        } else {
+          allCorrect = false;
+          fb.textContent = `✘ ${actual} — ${app.explanations[key]}`;
+          fb.style.color = COLORS.bad;
+        }
+      }
+
+      if (allCorrect) {
+        app.correctHands += 1;
+        app.streak += 1;
+        setSummary('✅ PERFECT READ! All 4 wagers resolved accurately.', COLORS.good);
+      } else {
+        app.streak = 0;
+        setSummary('✘ MISREAD DETECTED! Check the highlighted rows above.', COLORS.bad);
+      }
+
+      updateScore();
+      el.submit.disabled = true;
+      el.next.disabled = false;
+    }
+
+    // --- START ---
+
+    buildBetGrid();
+    el.submit.addEventListener('click', checkAnswers);
+    el.next.addEventListener('click', dealNewHand);
+    startNewRound();
+  </script>
+</body>
+</html>

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Texas Hold'em — TPPP Resolution Trainer</title>
+  <style>
+    :root {
+      --felt: #0b3d24;
+      --bar: #072918;
+      --box: #09331e;
+      --opt: #145a32;
+      --opt-hover: #1e8449;
+      --opt-selected: #f39c12;
+      --gold: #f1c40f;
+      --good: #2ecc71;
+      --bad: #ff7675;
+      --raised-light: rgba(255, 255, 255, 0.28);
+      --raised-dark: rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--felt);
+      color: #fff;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    /* ---------- Top stats bar ---------- */
+    .topbar {
+      background: var(--bar);
+      min-height: 44px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .home-link {
+      color: #ecf0f1;
+      font-size: 10pt;
+      font-weight: 700;
+      text-decoration: none;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+    .home-link:hover { opacity: 1; text-decoration: underline; }
+
+    #reset-btn {
+      width: 80px;
+      padding: 4px 0;
+      font: 700 10pt 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #fff;
+      background: #c0392b;
+      border: 2px solid;
+      border-color: var(--raised-light) var(--raised-dark) var(--raised-dark) var(--raised-light);
+      cursor: pointer;
+    }
+    #reset-btn:hover { background: #a93226; }
+    #reset-btn:active { background: #922b21; }
+
+    .stat {
+      color: var(--gold);
+      font-size: 11pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #game-count { flex: 1; text-align: center; }
+    #timer { text-align: right; }
+
+    /* ---------- Cards ---------- */
+    .cards-area { padding: 6px 0 4px; text-align: center; }
+
+    .hand { margin-bottom: 2px; }
+
+    .hand h2 {
+      margin: 0;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #ecf0f1;
+    }
+    .hand h2.gold { color: var(--gold); }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      padding: 1px 0;
+      min-height: 82px;
+    }
+
+    .card {
+      width: 58px;
+      height: 78px;
+      margin: 0 4px;
+      background: #fff;
+      border: 2px solid;
+      border-color: #ffffff #8c8c8c #8c8c8c #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+    .card.red { color: #c0392b; }
+    .card.black { color: #1a1a1a; }
+
+    .card .rank {
+      align-self: flex-start;
+      padding: 1px 4px 0;
+      font-size: 12pt;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .card .suit {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      font-size: 18pt;
+    }
+
+    .hand-desc {
+      min-height: 1.5em;
+      font-size: 9pt;
+      font-style: italic;
+      color: #bdc3c7;
+    }
+
+    /* ---------- Diamond betting grid ---------- */
+    .diamond { padding: 6px 12px 4px; }
+
+    .bet-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 2px 0;
+    }
+
+    .bet-box {
+      width: 466px;
+      max-width: 100%;
+      padding: 6px 8px;
+      background: var(--box);
+      border: 1px solid #000;
+      text-align: center;
+    }
+
+    .bet-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .bet-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .opt { display: block; cursor: pointer; }
+    .opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .opt span {
+      display: block;
+      min-width: 72px;
+      padding: 4px 0;
+      font-size: 9pt;
+      font-weight: 700;
+      color: #ecf0f1;
+      background: var(--opt);
+      border: 2px solid;
+      border-color: var(--raised-light) var(--raised-dark) var(--raised-dark) var(--raised-light);
+      user-select: none;
+    }
+    .opt:hover span { background: var(--opt-hover); color: #fff; }
+    .opt input:checked + span {
+      background: var(--opt-selected);
+      color: #1a1a1a;
+      border-color: var(--raised-dark) var(--raised-light) var(--raised-light) var(--raised-dark);
+    }
+    .opt input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+    .opt input:disabled + span { cursor: default; }
+    .opt:has(input:disabled) { cursor: default; }
+    .opt:has(input:disabled):hover span { background: var(--opt); color: #ecf0f1; }
+    .opt:has(input:disabled) input:checked + span,
+    .opt:has(input:disabled):hover input:checked + span {
+      background: var(--opt-selected);
+      color: #1a1a1a;
+    }
+
+    .bet-feedback {
+      min-height: 2.5em;
+      margin-top: 4px;
+      font-size: 8pt;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--good);
+    }
+
+    /* ---------- Controls ---------- */
+    .controls {
+      max-width: 960px;
+      min-height: 100px;
+      margin: 4px auto 6px;
+      padding: 4px 12px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-bottom: 5px;
+    }
+
+    .action {
+      padding: 6px 12px;
+      font: 700 11pt 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      border: 2px solid;
+      border-color: var(--raised-light) var(--raised-dark) var(--raised-dark) var(--raised-light);
+      cursor: pointer;
+    }
+    .action:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .action:active {
+      border-color: var(--raised-dark) var(--raised-light) var(--raised-light) var(--raised-dark);
+    }
+
+    #verify-btn { width: 190px; color: #1a1a1a; background: var(--gold); }
+    #verify-btn:hover { background: #d4ac0d; }
+    #next-btn { width: 170px; color: #fff; background: #2980b9; }
+    #next-btn:hover { background: #1f618d; }
+
+    .summary {
+      font-size: 10pt;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ecf0f1;
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 640px) {
+      #game-count { flex-basis: 100%; order: 5; text-align: left; }
+      #timer { margin-left: auto; }
+      .bet-box { padding: 6px; }
+      .card { width: 52px; height: 72px; margin: 0 3px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="home-link" href="index.html">← All Games</a>
+    <button id="reset-btn" type="button">RESET</button>
+    <div id="accuracy" class="stat">Score: 0/0 (0.0%)</div>
+    <div id="game-count" class="stat">Game 1/4 (Hand 1/6)</div>
+    <div id="timer" class="stat">Timer: 00:00</div>
+  </header>
+
+  <main>
+    <section class="cards-area">
+      <div class="hand">
+        <h2>DEALER HAND</h2>
+        <div id="dealer-cards" class="cards"></div>
+        <div id="dealer-desc" class="hand-desc"></div>
+      </div>
+
+      <div class="hand">
+        <h2 class="gold">COMMUNITY CARDS</h2>
+        <div id="board-cards" class="cards"></div>
+      </div>
+
+      <div class="hand">
+        <h2>PLAYER HAND</h2>
+        <div id="player-cards" class="cards"></div>
+        <div id="player-desc" class="hand-desc"></div>
+      </div>
+    </section>
+
+    <!-- Diamond layout:
+              Trips
+          Ante     Blind
+              Play        -->
+    <section id="diamond" class="diamond" aria-label="Wager resolution"></section>
+
+    <section class="controls">
+      <div class="buttons">
+        <button id="verify-btn" class="action" type="button">VERIFY RESOLUTION</button>
+        <button id="next-btn" class="action" type="button">NEXT HAND ➔</button>
+      </div>
+      <div id="summary" class="summary" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    // --- Card constants ---
+    const SUITS = ['♠', '♥', '♦', '♣'];
+    const RANKS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+    const RANK_NAMES = {
+      2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8',
+      9: '9', 10: '10', 11: 'J', 12: 'Q', 13: 'K', 14: 'A',
+    };
+    const HAND_NAMES = {
+      10: 'Royal Flush',
+      9: 'Straight Flush',
+      8: 'Four of a Kind',
+      7: 'Full House',
+      6: 'Flush',
+      5: 'Straight',
+      4: 'Three of a Kind',
+      3: 'Two Pair',
+      2: 'One Pair',
+      1: 'High Card',
+    };
+
+    function createDeck() {
+      const deck = [];
+      for (const suit of SUITS) {
+        for (const rank of RANKS) deck.push([rank, suit]);
+      }
+      return deck;
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function combinations(arr, k) {
+      const result = [];
+      const combo = [];
+      (function walk(start) {
+        if (combo.length === k) {
+          result.push(combo.slice());
+          return;
+        }
+        for (let i = start; i < arr.length; i++) {
+          combo.push(arr[i]);
+          walk(i + 1);
+          combo.pop();
+        }
+      })(0);
+      return result;
+    }
+
+    // Lexicographic comparison of number arrays (like Python tuple comparison)
+    function cmpArr(a, b) {
+      const n = Math.min(a.length, b.length);
+      for (let i = 0; i < n; i++) {
+        if (a[i] !== b[i]) return a[i] - b[i];
+      }
+      return a.length - b.length;
+    }
+
+    // Compare two scores of the form [rankValue, tieBreakers]
+    function cmpScore(a, b) {
+      if (a[0] !== b[0]) return a[0] - b[0];
+      return cmpArr(a[1], b[1]);
+    }
+
+    const sameArr = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+    const descending = (a, b) => b - a;
+
+    /**
+     * Evaluates a 5-card poker hand.
+     * Returns [rankValue, tieBreakerArray] where rankValue is 1 (High Card) to 10 (Royal Flush).
+     */
+    function evaluate5Card(cards) {
+      const ranks = cards.map((c) => c[0]).sort(descending);
+      const suits = cards.map((c) => c[1]);
+      const isFlush = new Set(suits).size === 1;
+
+      // Check Straight (including A-2-3-4-5 wheel)
+      const uniqueRanks = [...new Set(ranks)].sort(descending);
+      let isStraight = false;
+      let straightHigh = 0;
+      if (uniqueRanks.length === 5) {
+        if (uniqueRanks[0] - uniqueRanks[4] === 4) {
+          isStraight = true;
+          straightHigh = uniqueRanks[0];
+        } else if (sameArr(uniqueRanks, [14, 5, 4, 3, 2])) {
+          isStraight = true;
+          straightHigh = 5;
+        }
+      }
+
+      if (isStraight && isFlush) {
+        if (straightHigh === 14) return [10, [14]];
+        return [9, [straightHigh]];
+      }
+
+      const counts = new Map();
+      for (const r of ranks) counts.set(r, (counts.get(r) || 0) + 1);
+      const freqSorted = [...counts.entries()].sort((a, b) => (b[1] - a[1]) || (b[0] - a[0]));
+      const pattern = freqSorted.map((c) => c[1]);
+      const orderedRanks = freqSorted.map((c) => c[0]);
+
+      if (sameArr(pattern, [4, 1])) return [8, orderedRanks];
+      if (sameArr(pattern, [3, 2])) return [7, orderedRanks];
+      if (isFlush) return [6, ranks];
+      if (isStraight) return [5, [straightHigh]];
+      if (sameArr(pattern, [3, 1, 1])) return [4, orderedRanks];
+      if (sameArr(pattern, [2, 2, 1])) return [3, orderedRanks];
+      if (sameArr(pattern, [2, 1, 1, 1])) return [2, orderedRanks];
+      return [1, ranks];
+    }
+
+    /** Finds the best 5-card hand out of 7 cards. */
+    function evaluate7Card(cards) {
+      let best = [0, []];
+      for (const combo of combinations(cards, 5)) {
+        const score = evaluate5Card(combo);
+        if (cmpScore(score, best) > 0) best = score;
+      }
+      return best;
+    }
+
+    // --- Trainer state ---
+    const HANDS_PER_GAME = 6;
+    const GAMES_PER_SET = 4;
+    const BETS_PER_HAND = 4;
+    const TARGET_BETS = HANDS_PER_GAME * GAMES_PER_SET * BETS_PER_HAND; // 96
+
+    const WAGER_KEYS = ['trips', 'blind', 'ante', 'play'];
+    const OUTCOMES = ['Win', 'Lose', 'Push'];
+
+    const trainer = {
+      totalBets: 0,
+      correctBets: 0,
+      gamesCompletedInSet: 0,
+      verified: false,
+
+      elapsedSeconds: 0,
+      timerRunning: false,
+      setComplete: false,
+      timerJob: null,
+
+      dealerCards: [],
+      boardCards: [],
+      playerHandsQueue: [],
+      currentPlayerCards: [],
+      correctOutcomes: {},
+      explanations: {},
+      dBest: null,
+      pBest: null,
+    };
+
+    const el = {
+      accuracy: document.getElementById('accuracy'),
+      gameCount: document.getElementById('game-count'),
+      timer: document.getElementById('timer'),
+      reset: document.getElementById('reset-btn'),
+      dealerCards: document.getElementById('dealer-cards'),
+      boardCards: document.getElementById('board-cards'),
+      playerCards: document.getElementById('player-cards'),
+      dealerDesc: document.getElementById('dealer-desc'),
+      playerDesc: document.getElementById('player-desc'),
+      diamond: document.getElementById('diamond'),
+      verify: document.getElementById('verify-btn'),
+      next: document.getElementById('next-btn'),
+      summary: document.getElementById('summary'),
+      feedback: {},
+    };
+
+    const COLORS = { good: '#2ecc71', bad: '#ff7675', warn: '#f39c12', text: '#ecf0f1' };
+    const DEFAULT_SUMMARY =
+      'Select WIN, LOSE, or PUSH for all 4 wagers, then click VERIFY RESOLUTION.';
+
+    // --- Timer ---
+    function formatTime(seconds) {
+      const total = Math.max(0, Math.floor(seconds));
+      const secs = total % 60;
+      const minsTotal = Math.floor(total / 60);
+      const mins = minsTotal % 60;
+      const hrs = Math.floor(minsTotal / 60);
+      const pad = (n) => String(n).padStart(2, '0');
+      if (hrs > 0) return `${hrs}:${pad(mins)}:${pad(secs)}`;
+      return `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function startTimer() {
+      if (!trainer.timerRunning && !trainer.setComplete) {
+        trainer.timerRunning = true;
+        scheduleTick();
+      }
+    }
+
+    function stopTimer() {
+      trainer.timerRunning = false;
+      if (trainer.timerJob !== null) {
+        clearTimeout(trainer.timerJob);
+        trainer.timerJob = null;
+      }
+    }
+
+    function scheduleTick() {
+      trainer.timerJob = setTimeout(tickTimer, 1000);
+    }
+
+    function tickTimer() {
+      trainer.timerJob = null;
+      if (trainer.timerRunning && !trainer.setComplete) {
+        trainer.elapsedSeconds += 1;
+        updateTopBar();
+        scheduleTick();
+      }
+    }
+
+    function updateTopBar() {
+      const pct = trainer.totalBets > 0 ? (trainer.correctBets / trainer.totalBets) * 100 : 0;
+      let currentGame = Math.min(trainer.gamesCompletedInSet + 1, GAMES_PER_SET);
+      let gameHandNum = Math.min(HANDS_PER_GAME - trainer.playerHandsQueue.length, HANDS_PER_GAME);
+      if (trainer.setComplete) {
+        currentGame = GAMES_PER_SET;
+        gameHandNum = HANDS_PER_GAME;
+      }
+
+      el.accuracy.textContent = `Score: ${trainer.correctBets}/${trainer.totalBets} (${pct.toFixed(1)}%)`;
+      el.gameCount.textContent = `Game ${currentGame}/${GAMES_PER_SET} (Hand ${gameHandNum}/${HANDS_PER_GAME})`;
+      el.timer.textContent = `Timer: ${formatTime(trainer.elapsedSeconds)}`;
+    }
+
+    function resetSession() {
+      stopTimer();
+      trainer.totalBets = 0;
+      trainer.correctBets = 0;
+      trainer.gamesCompletedInSet = 0;
+      trainer.elapsedSeconds = 0;
+      trainer.timerRunning = false;
+      trainer.setComplete = false;
+      trainer.playerHandsQueue = [];
+      updateTopBar();
+      startNewRound(true);
+    }
+
+    // --- UI building ---
+    function createBetBox(key, titleText) {
+      const box = document.createElement('div');
+      box.className = 'bet-box';
+
+      const title = document.createElement('div');
+      title.className = 'bet-title';
+      title.textContent = titleText;
+
+      const group = document.createElement('div');
+      group.className = 'bet-buttons';
+      for (const outcome of OUTCOMES) {
+        const opt = document.createElement('label');
+        opt.className = 'opt';
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = key;
+        input.value = outcome;
+
+        const face = document.createElement('span');
+        face.textContent = outcome.toUpperCase();
+
+        opt.append(input, face);
+        group.appendChild(opt);
+      }
+
+      const fb = document.createElement('div');
+      fb.className = 'bet-feedback';
+      el.feedback[key] = fb;
+
+      box.append(title, group, fb);
+      return box;
+    }
+
+    function buildDiamond() {
+      const row = (...boxes) => {
+        const r = document.createElement('div');
+        r.className = 'bet-row';
+        r.append(...boxes);
+        el.diamond.appendChild(r);
+      };
+      row(createBetBox('trips', 'Trips Bet'));
+      row(createBetBox('ante', 'Ante Bet'), createBetBox('blind', 'Blind Bet'));
+      row(createBetBox('play', 'Play Bet'));
+    }
+
+    function renderCards(container, cards) {
+      container.replaceChildren();
+      for (const [rank, suit] of cards) {
+        const card = document.createElement('div');
+        card.className = 'card ' + (suit === '♥' || suit === '♦' ? 'red' : 'black');
+        const r = document.createElement('div');
+        r.className = 'rank';
+        r.textContent = RANK_NAMES[rank];
+        const s = document.createElement('div');
+        s.className = 'suit';
+        s.textContent = suit;
+        card.append(r, s);
+        container.appendChild(card);
+      }
+    }
+
+    function setSummary(text, color) {
+      el.summary.textContent = text;
+      el.summary.style.color = color;
+    }
+
+    function getSelection(key) {
+      const checked = document.querySelector(`input[name="${key}"]:checked`);
+      return checked ? checked.value : '';
+    }
+
+    function setRadiosDisabled(key, disabled) {
+      document.querySelectorAll(`input[name="${key}"]`).forEach((input) => {
+        input.disabled = disabled;
+      });
+    }
+
+    // --- Game flow ---
+    /**
+     * Deals a shared 2-card dealer hand and 5-card community board,
+     * plus 6 player hands from the same shoe.
+     * Rerolls up to 15 times to ensure occasional Trips action.
+     */
+    function startNewRound(resetSet = false) {
+      if (resetSet) {
+        trainer.gamesCompletedInSet = 0;
+        trainer.setComplete = false;
+      }
+
+      let chosenDeal = null;
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const deck = shuffle(createDeck());
+        const dealer = [deck.pop(), deck.pop()];
+        const board = [];
+        for (let i = 0; i < 5; i++) board.push(deck.pop());
+        const players = [];
+        for (let i = 0; i < HANDS_PER_GAME; i++) players.push([deck.pop(), deck.pop()]);
+
+        const hasTripsAction = players.some((p) => evaluate7Card(p.concat(board))[0] >= 4);
+
+        chosenDeal = [dealer, board, players];
+        if (hasTripsAction) break;
+      }
+
+      [trainer.dealerCards, trainer.boardCards, trainer.playerHandsQueue] = chosenDeal;
+      advanceHand(true);
+    }
+
+    function advanceHand(fromNewRound = false) {
+      if (trainer.setComplete) {
+        setSummary(
+          `Set complete (${TARGET_BETS} bets in ${formatTime(trainer.elapsedSeconds)}). ` +
+          'Click RESET at top-left to start a new 24-hand run.',
+          COLORS.good
+        );
+        return;
+      }
+
+      if (!fromNewRound && trainer.playerHandsQueue.length === 0) {
+        trainer.gamesCompletedInSet += 1;
+        if (trainer.gamesCompletedInSet >= GAMES_PER_SET) {
+          trainer.setComplete = true;
+          stopTimer();
+          updateTopBar();
+          setSummary(
+            `✔ 4-GAME SET COMPLETE (${TARGET_BETS} bets) in ` +
+            `${formatTime(trainer.elapsedSeconds)}! Click RESET to run another set.`,
+            COLORS.good
+          );
+          return;
+        }
+        startNewRound();
+        return;
+      }
+
+      trainer.currentPlayerCards = trainer.playerHandsQueue.shift();
+      trainer.verified = false;
+      updateTopBar();
+
+      // Reset UI inputs & feedback
+      for (const key of WAGER_KEYS) {
+        document.querySelectorAll(`input[name="${key}"]`).forEach((input) => {
+          input.checked = false;
+        });
+        el.feedback[key].textContent = '';
+        setRadiosDisabled(key, false);
+      }
+
+      el.dealerDesc.textContent = '';
+      el.playerDesc.textContent = '';
+      setSummary(DEFAULT_SUMMARY, COLORS.text);
+
+      // Render cards
+      renderCards(el.dealerCards, trainer.dealerCards);
+      renderCards(el.boardCards, trainer.boardCards);
+      renderCards(el.playerCards, trainer.currentPlayerCards);
+      startTimer();
+
+      // Pre-calculate outcomes
+      evaluateCurrentHand();
+    }
+
+    function verifyHand() {
+      if (trainer.verified || trainer.setComplete) return;
+
+      for (const key of WAGER_KEYS) {
+        if (!getSelection(key)) {
+          setSummary(
+            '⚠ Please select WIN, LOSE, or PUSH for all 4 wagers before verifying.',
+            COLORS.warn
+          );
+          return;
+        }
+      }
+
+      trainer.verified = true;
+      let handCorrectCount = 0;
+
+      const dQualTxt = trainer.dBest[0] >= 2 ? 'Qualifies' : 'No Qualify';
+      el.dealerDesc.textContent = `${HAND_NAMES[trainer.dBest[0]]} (${dQualTxt})`;
+      el.playerDesc.textContent = `${HAND_NAMES[trainer.pBest[0]]}`;
+
+      for (const key of WAGER_KEYS) {
+        const userChoice = getSelection(key);
+        const actual = trainer.correctOutcomes[key];
+        const reason = trainer.explanations[key];
+
+        trainer.totalBets += 1;
+        setRadiosDisabled(key, true);
+
+        const fb = el.feedback[key];
+        if (userChoice === actual) {
+          trainer.correctBets += 1;
+          handCorrectCount += 1;
+          fb.textContent = `✔ ${actual.toUpperCase()} — ${reason}`;
+          fb.style.color = COLORS.good;
+        } else {
+          fb.textContent = `✘ ${userChoice.toUpperCase()} (Correct: ${actual.toUpperCase()}) — ${reason}`;
+          fb.style.color = COLORS.bad;
+        }
+      }
+
+      if (
+        trainer.totalBets >= TARGET_BETS &&
+        trainer.playerHandsQueue.length === 0 &&
+        trainer.gamesCompletedInSet + 1 >= GAMES_PER_SET
+      ) {
+        trainer.setComplete = true;
+        stopTimer();
+        setSummary(
+          `✔ 96 BETS COMPLETED in ${formatTime(trainer.elapsedSeconds)}! ` +
+          `Score: ${trainer.correctBets}/${trainer.totalBets}. Click RESET for a new set.`,
+          COLORS.good
+        );
+      } else if (handCorrectCount === WAGER_KEYS.length) {
+        setSummary(
+          `✔ ALL 4 BETS CORRECT (+4/${WAGER_KEYS.length}). Click NEXT HAND ➔`,
+          COLORS.good
+        );
+      } else {
+        setSummary(
+          `✘ ${handCorrectCount}/${WAGER_KEYS.length} BETS CORRECT — Review highlights above, then click NEXT HAND ➔`,
+          COLORS.bad
+        );
+      }
+
+      updateTopBar();
+    }
+
+    function evaluateCurrentHand() {
+      const [dRank, dTie] = evaluate7Card(trainer.dealerCards.concat(trainer.boardCards));
+      const [pRank, pTie] = evaluate7Card(trainer.currentPlayerCards.concat(trainer.boardCards));
+
+      trainer.dBest = [dRank, dTie];
+      trainer.pBest = [pRank, pTie];
+
+      const dName = HAND_NAMES[dRank];
+      const pName = HAND_NAMES[pRank];
+      const dealerQualifies = dRank >= 2;
+
+      // Compare hands: 1 = Player wins, -1 = Dealer wins, 0 = Tie
+      const cmp = cmpScore([pRank, pTie], [dRank, dTie]);
+      const showdown = cmp > 0 ? 1 : cmp < 0 ? -1 : 0;
+
+      const out = trainer.correctOutcomes;
+      const why = trainer.explanations;
+
+      // 1. Trips Bet
+      if (pRank >= 4) {
+        out.trips = 'Win';
+        why.trips = `Player has ${pName} (3-of-a-Kind+).`;
+      } else {
+        out.trips = 'Lose';
+        why.trips = `Player only has ${pName} (< 3-of-a-Kind).`;
+      }
+
+      // 2. Blind Bet
+      if (showdown === 1) {
+        if (pRank >= 5) {
+          out.blind = 'Win';
+          why.blind = `Player wins with Straight+ (${pName}).`;
+        } else {
+          out.blind = 'Push';
+          why.blind = `Player wins with ${pName} (< Straight) → Push.`;
+        }
+      } else if (showdown === -1) {
+        out.blind = 'Lose';
+        why.blind = `Dealer ${dName} wins showdown.`;
+      } else {
+        out.blind = 'Push';
+        why.blind = `Exact tie (${pName}) → Push.`;
+      }
+
+      // 3. Ante Bet (Dealer needs Pair+ to qualify)
+      if (!dealerQualifies) {
+        out.ante = 'Push';
+        why.ante = 'Dealer High Card does not qualify → Ante Pushes.';
+      } else if (showdown === 1) {
+        out.ante = 'Win';
+        why.ante = `Dealer qualified; Player ${pName} wins.`;
+      } else if (showdown === -1) {
+        out.ante = 'Lose';
+        why.ante = `Dealer qualified (${dName}) and beats Player.`;
+      } else {
+        out.ante = 'Push';
+        why.ante = 'exact tie → Push.';
+      }
+
+      // 4. Play Bet
+      if (showdown === 1) {
+        out.play = 'Win';
+        why.play = `Player ${pName} beats Dealer ${dName}.`;
+      } else if (showdown === -1) {
+        out.play = 'Lose';
+        why.play = `Dealer ${dName} beats Player ${pName}.`;
+      } else {
+        out.play = 'Push';
+        why.play = `Exact tie (${pName}).`;
+      }
+    }
+
+    // --- Start ---
+    buildDiamond();
+    el.reset.addEventListener('click', resetSession);
+    el.verify.addEventListener('click', verifyHand);
+    el.next.addEventListener('click', () => advanceHand());
+    startNewRound();
+  </script>
+</body>
+</html>
